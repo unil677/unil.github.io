@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 修复viewport元标签，移除不推荐的属性 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕柠愿你目光所及，皆为好运💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "SimHei", sans-serif;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: auto;
+            background: linear-gradient(135deg, #fff0f8 0%, #f5e6ff 50%, #ffe6f2 100%);
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+        }
+        
+        .bg-spot {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 192, 233, 0.3);
+            filter: blur(30px);
+            pointer-events: none;
+            animation: floatSpot 8s ease-in-out infinite;
+        }
+        
+        @keyframes floatSpot {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        
+        .floating-heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff99cc;
+            transform: rotate(45deg);
+            animation: floatHeart 4s ease-in-out infinite;
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .floating-heart::before,
+        .floating-heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff99cc;
+            border-radius: 50%;
+        }
+        
+        .floating-heart::before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .floating-heart::after {
+            top: 0;
+            left: -10px;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: rotate(45deg) translateY(0) scale(0.8);
+                opacity: 0.6;
+            }
+            50% {
+                transform: rotate(45deg) translateY(-20px) scale(1.1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: rotate(45deg) translateY(0) scale(0.8);
+                opacity: 0.6;
+            }
+        }
+        
+        .mini-heart {
+            position: absolute;
+            font-size: 12px;
+            color: #ff66aa;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: floatMini 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatMini {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        .pumpkin {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #ff9900;
+            border-radius: 50%;
+            top: 15px;
+            left: 15px;
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.8);
+            z-index: 2;
+            animation: breath 3s infinite alternate;
+            cursor: pointer;
+        }
+        
+        .pumpkin:hover {
+            transform: scale(1.05);
+        }
+        
+        .pumpkin::before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 30px;
+            background: #669933;
+            top: -20px;
+            left: 22px;
+            border-radius: 5px;
+        }
+        
+        @keyframes breath {
+            from { box-shadow: 0 0 15px rgba(255, 153, 0, 0.8); }
+            to { box-shadow: 0 0 30px rgba(255, 153, 0, 1); }
+        }
+        
+        .gift-modal-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.7);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gift-modal {
+            width: 90%;
+            max-width: 350px;
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 150, 200, 0.4);
+            cursor: default;
+            transform: translateY(0);
+            animation: modalPopup 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        @keyframes modalPopup {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .gift-modal:hover {
+            box-shadow: 0 15px 40px rgba(255, 150, 200, 0.5);
+            transform: scale(1.02);
+        }
+        
+        .gift-modal h1 {
+            color: #ff66aa;
+            margin-bottom: 15px;
+            font-size: 22px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .gift-modal h1::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff99cc, transparent);
+        }
+        
+        .gift-modal p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .btn-open {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            background: linear-gradient(90deg, #ff99cc, #ff66aa);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #cc5288;
+            transform: translateY(0);
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .btn-open:hover {
+            background: linear-gradient(90deg, #ffaadd, #ff77bb);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 0 #cc5288;
+        }
+        
+        .btn-open:active {
+            transform: translateY(0) scale(1);
+            box-shadow: 0 2px 0 #cc5288;
+        }
+        
+        .tip-box {
+            position: absolute;
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: var(--bg-color);
+            box-shadow: 0 4px 12px rgba(255, 150, 200, 0.15);
+            width: 85%;
+            max-width: 280px;
+            cursor: move;
+            z-index: 5;
+            opacity: 0;
+            animation: popupEffect 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        @keyframes popupEffect {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.7);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .tip-box:hover {
+            box-shadow: 0 6px 16px rgba(255, 150, 200, 0.25);
+            transform: scale(1.05);
+            z-index: 15;
+        }
+        
+        .tip-box .tip-label {
+            font-size: 14px;
+            color: #ff66aa;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 5px;
+            justify-content: center;
+        }
+        
+        .tip-box .tip-label::before {
+            content: "💕";
+        }
+        
+        .tip-box .tip-content {
+            font-size: 16px;
+            color: #333;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(255, 150, 200, 0.2);
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+        }
+        
+        .close-btn:hover {
+            background: #ff66aa;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(255, 102, 170, 0.3);
+        }
+        
+        .control-panel {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 50;
+        }
+        
+        .control-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(255, 150, 200, 0.15);
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .control-btn:hover {
+            background: #fef5fa;
+            transform: translateY(-2px);
+        }
+        
+        .control-btn.stop {
+            color: #ff66aa;
+        }
+        
+        .control-btn.clear {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="pumpkin" onclick="createRandomHeart()"></div>
+    <button class="close-btn" onclick="window.close()">×</button>
+
+    <div class="gift-modal-wrap" id="giftModalWrap">
+        <div class="gift-modal" id="giftModal">
+            <h1>💖惊喜小礼物</h1>
+            <p>😍您的小礼物已准备好，请点击查看哦～</p>
+            <button class="btn-open" onclick="startInfinitePopup()">打开礼物</button>
+        </div>
+    </div>
+
+    <div class="control-panel">
+        <button class="control-btn stop" onclick="stopPopup()">
+            <span>⏹️</span> 停止
+        </button>
+        <button class="control-btn clear" onclick="clearAllPopups()">
+            <span>🗑️</span> 清空
+        </button>
+        <button class="control-btn" onclick="startInfinitePopup()">
+            <span>▶️</span> 继续
+        </button>
+    </div>
+
+    <script>
+        const halloweenTips = [
+            "多喝热水哦", "保持微笑呀", "天天开心",
+            "记得吃水果", "保持好心情", "好好爱自己", "我想你了",
+            "梦想成真", "期待下一次见面", "金榜题名",
+            "顺顺利利", "早点休息", "愿所有烦恼都消失",
+            "别熬夜", "今天过的开心嘛", "天冷了,多穿衣服",
+            "保持微笑", "一切顺利", "平安喜乐",
+            "万事胜意", "笑口常开", "福气满满"
+        ];
+        
+        const bgColors = [
+            "#fff0f8", "#fef0ff", "#ffe6f2", "#f5e6ff",
+            "#fff2f8", "#f8e6ff", "#ffe6f8", "#faf0ff"
+        ];
+        
+        const CREATE_INTERVAL = 150;
+        const MAX_POPUPS = 80;
+        let popupTimer = null;
+        let heartCount = 0;
+        let spotCount = 0;
+        let miniHeartCount = 0;
+        
+        function createBgSpot() {
+            if (spotCount > 8) return;
+            
+            const spot = document.createElement('div');
+            spot.className = 'bg-spot';
+            
+            const size = 150 + Math.random() * 200;
+            const x = Math.random() * window.innerWidth - size / 2;
+            const y = Math.random() * window.innerHeight - size / 2;
+            const delay = Math.random() * 3;
+            
+            spot.style.width = `${size}px`;
+            spot.style.height = `${size}px`;
+            spot.style.left = `${x}px`;
+            spot.style.top = `${y}px`;
+            spot.style.animationDelay = `${delay}s`;
+            
+            document.body.appendChild(spot);
+            spotCount++;
+        }
+        
+        function createMiniHeart() {
+            if (miniHeartCount > 30) return;
+            
+            const miniHeart = document.createElement('div');
+            miniHeart.className = 'mini-heart';
+            miniHeart.innerText = '💕';
+            
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            const delay = Math.random() * 5;
+            const size = 8 + Math.random() * 4;
+            
+            miniHeart.style.left = `${x}px`;
+            miniHeart.style.top = `${y}px`;
+            miniHeart.style.fontSize = `${size}px`;
+            miniHeart.style.animationDelay = `${delay}s`;
+            miniHeart.style.opacity = `${0.3 + Math.random() * 0.3}`;
+            
+            document.body.appendChild(miniHeart);
+            miniHeartCount++;
+        }
+        
+        function createRandomHeart() {
+            if (heartCount > 40) return;
+            
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            
+            const x = Math.random() * window.innerWidth;
+            const size = 10 + Math.random() * 20;
+            const delay = Math.random() * 5;
+            const duration = 4 + Math.random() * 5;
+            
+            heart.style.left = `${x}px`;
+            heart.style.bottom = `-50px`;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.backgroundColor = `rgba(255, 153, 204, ${0.5 + Math.random() * 0.4})`;
+            
+            document.body.appendChild(heart);
+            heartCount++;
+            
+            setTimeout(() => {
+                heart.style.opacity = '0';
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                        heartCount--;
+                    }
+                }, 1000);
+            }, (duration + delay) * 1000);
+        }
+
+        function startInfinitePopup() {
+            stopPopup();
+            
+            const giftModalWrap = document.getElementById("giftModalWrap");
+            giftModalWrap.style.opacity = "0";
+            giftModalWrap.style.pointerEvents = "none";
+            setTimeout(() => {
+                giftModalWrap.style.display = "none";
+            }, 300);
+
+            popupTimer = setInterval(() => {
+                createSinglePopup();
+            }, CREATE_INTERVAL);
+        }
+
+        function createSinglePopup() {
+            const currentPopups = document.querySelectorAll('.tip-box').length;
+            if (currentPopups >= MAX_POPUPS) return;
+            
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            let x, y;
+
+            const area = Math.floor(Math.random() * 9);
+            switch (area) {
+                case 0: 
+                    x = Math.random() * (viewportWidth / 3) - 50;
+                    y = Math.random() * (viewportHeight / 3) - 50;
+                    break;
+                case 1: 
+                    x = Math.random() * (viewportWidth / 3) + viewportWidth / 3 - 50;
+                    y = Math.random() * (viewportHeight / 3) - 50;
+                    break;
+                case 2: 
+                    x = Math.random() * (viewportWidth / 3) + viewportWidth * 2/3 - 50;
+                    y = Math.random() * (viewportHeight / 3) - 50;
+                    break;
+                case 3: 
+                    x = Math.random() * (viewportWidth / 3) - 50;
+                    y = Math.random() * (viewportHeight / 3) + viewportHeight / 3 - 50;
+                    break;
+                case 4: 
+                    x = Math.random() * (viewportWidth / 3) + viewportWidth / 3 - 50;
+                    y = Math.random() * (viewportHeight / 3) + viewportHeight / 3 - 50;
+                    break;
+                case 5: 
+                    x = Math.random() * (viewportWidth / 3) + viewportWidth * 2/3 - 50;
+                    y = Math.random() * (viewportHeight / 3) + viewportHeight / 3 - 50;
+                    break;
+                case 6: 
+                    x = Math.random() * (viewportWidth / 3) - 50;
+                    y = Math.random() * (viewportHeight / 3) + viewportHeight * 2/3 - 50;
+                    break;
+                case 7: 
+                    x = Math.random() * (viewportWidth / 3) + viewportWidth / 3 - 50;
+                    y = Math.random() * (viewportHeight / 3) + viewportHeight * 2/3 - 50;
+                    break;
+                case 8: 
+                    x = Math.random() * (viewportWidth / 3) + viewportWidth * 2/3 - 50;
+                    y = Math.random() * (viewportHeight / 3) + viewportHeight * 2/3 - 50;
+                    break;
+            }
+
+            const randomTip = halloweenTips[Math.floor(Math.random() * halloweenTips.length)];
+            const randomBg = bgColors[Math.floor(Math.random() * bgColors.length)];
+
+            const popup = document.createElement("div");
+            popup.className = "tip-box";
+            popup.style.setProperty("--bg-color", randomBg);
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+            popup.style.animationDelay = `${Math.random() * 0.5}s`;
+            popup.innerHTML = `
+                <div class="tip-label">希望你</div>
+                <div class="tip-content">${randomTip}</div>
+            `;
+            document.body.appendChild(popup);
+
+            const offsetX = Math.random() * 30 - 15;
+            const offsetY = Math.random() * 30 - 15;
+            popup.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(0.7)`;
+            popup.style.opacity = "0";
+            setTimeout(() => {
+                popup.style.transform = "translate(0) scale(1)";
+                popup.style.opacity = "1";
+            }, 100);
+
+            popup.addEventListener('dblclick', () => {
+                popup.style.opacity = '0';
+                popup.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    if (popup.parentNode) {
+                        popup.parentNode.removeChild(popup);
+                    }
+                }, 300);
+            });
+
+            let isDragging = false;
+            let startX, startY;
+            popup.onmousedown = (e) => {
+                isDragging = true;
+                startX = e.clientX - popup.offsetLeft;
+                startY = e.clientY - popup.offsetTop;
+                popup.style.zIndex = "99";
+                document.body.style.userSelect = "none";
+                e.preventDefault();
+            };
+            
+            document.onmousemove = (e) => {
+                if (!isDragging) return;
+                const newX = e.clientX - startX;
+                const newY = e.clientY - startY;
+                if (newX >= 0 && newX <= viewportWidth - (viewportWidth * 0.85) &&
+                    newY >= 0 && newY <= viewportHeight - 120) {
+                    popup.style.left = `${newX}px`;
+                    popup.style.top = `${newY}px`;
+                }
+            };
+            
+            document.onmouseup = () => {
+                if (isDragging) {
+                    popup.style.zIndex = "5";
+                    document.body.style.userSelect = "auto";
+                }
+                isDragging = false;
+            };
+        }
+
+        function stopPopup() {
+            if (popupTimer) {
+                clearInterval(popupTimer);
+                popupTimer = null;
+            }
+        }
+        
+        function clearAllPopups() {
+            const popups = document.querySelectorAll('.tip-box');
+            popups.forEach(popup => {
+                popup.style.opacity = '0';
+                popup.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    if (popup.parentNode) {
+                        popup.parentNode.removeChild(popup);
+                    }
+                }, 300);
+            });
+        }
+        
+        window.onload = () => {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createRandomHeart, i * 800);
+                setTimeout(createBgSpot, i * 1000);
+                setTimeout(createMiniHeart, i * 600);
+            }
+        };
+    </script>
+</body>
+</html>
